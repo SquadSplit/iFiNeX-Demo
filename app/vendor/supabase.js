@@ -81,20 +81,32 @@
           { id: 'alex', name: 'Alex', emoji: '😎', color: '#4d96ff', is_admin: true, email: 'alex@demo.test', sort_order: 1 },
           { id: 'priya', name: 'Priya', emoji: '👩', color: '#ff92d0', is_admin: false, email: 'priya@demo.test', sort_order: 2 },
           { id: 'mia', name: 'Mia', emoji: '🧑‍🎨', color: '#ffb84d', is_admin: false, email: '', sort_order: 3 },
-          { id: 'omar', name: 'Omar', emoji: '🧔', color: '#7bd88f', is_admin: false, email: '', sort_order: 4 }],
+          { id: 'omar', name: 'Omar', emoji: '🧔', color: '#7bd88f', is_admin: false, email: '', sort_order: 4 },
+          { id: 'sam', name: 'Sam', emoji: '🧑', color: '#8ecae6', is_admin: false, email: '', sort_order: 5, created_by: 'alex@demo.test' },
+          { id: 'lina', name: 'Lina', emoji: '👩‍🍳', color: '#f4a261', is_admin: false, email: '', sort_order: 6, created_by: 'alex@demo.test' }],
         squads: [
           { id: 1, name: 'Weekend Trip', emoji: '🏖️', color: '#4d96ff', sort_order: 1, is_archived: false, created_by: 'alex@demo.test', created_at: now() },
-          { id: 2, name: 'Flat 12', emoji: '🏠', color: '#ff92d0', sort_order: 2, is_archived: false, created_by: 'alex@demo.test', created_at: now() }],
+          { id: 2, name: 'Flat 12', emoji: '🏠', color: '#ff92d0', sort_order: 2, is_archived: false, created_by: 'alex@demo.test', created_at: now() },
+          { id: 3, name: 'Priya · Hostel mess', emoji: '🍛', color: '#7bd88f', sort_order: 3, is_archived: false, created_by: 'priya@demo.test', created_at: now() },
+          { id: 4, name: 'Room Mess (6 people)', emoji: '🏘️', color: '#ffb84d', sort_order: 4, is_archived: false, created_by: 'alex@demo.test', retention_months: null, created_at: now() }],
         squad_members: [
-          { id: 1, squad_id: 1, member_id: 'alex', sort_order: 1 }, { id: 2, squad_id: 1, member_id: 'priya', sort_order: 2 },
+          { id: 1, squad_id: 1, member_id: 'alex', role: 'owner', sort_order: 1 }, { id: 2, squad_id: 1, member_id: 'priya', sort_order: 2 },
           { id: 3, squad_id: 1, member_id: 'mia', sort_order: 3 }, { id: 4, squad_id: 1, member_id: 'omar', sort_order: 4 },
-          { id: 5, squad_id: 2, member_id: 'alex', sort_order: 1 }, { id: 6, squad_id: 2, member_id: 'priya', sort_order: 2 }],
+          { id: 5, squad_id: 2, member_id: 'alex', role: 'owner', sort_order: 1 }, { id: 6, squad_id: 2, member_id: 'priya', sort_order: 2 },
+          { id: 7, squad_id: 3, member_id: 'priya', role: 'owner', sort_order: 1 }, { id: 8, squad_id: 3, member_id: 'mia', sort_order: 2 }, { id: 9, squad_id: 3, member_id: 'omar', sort_order: 3 },
+          { id: 10, squad_id: 4, member_id: 'alex', role: 'owner', sort_order: 1 }, { id: 11, squad_id: 4, member_id: 'priya', sort_order: 2 }, { id: 12, squad_id: 4, member_id: 'mia', sort_order: 3 },
+          { id: 13, squad_id: 4, member_id: 'omar', sort_order: 4 }, { id: 14, squad_id: 4, member_id: 'sam', sort_order: 5 }, { id: 15, squad_id: 4, member_id: 'lina', sort_order: 6 }],
+        squad_months: [], squad_bills: [],
         expenses: [
           { id: 1, squad_id: 1, name: 'Fuel', amount: 60, paid_by: 'alex', split_between: ['alex', 'priya', 'mia', 'omar'], date: d(3), category: 'fuel', month: m, created_at: now() },
           { id: 2, squad_id: 1, name: 'BBQ dinner', amount: 96, paid_by: 'priya', split_between: ['alex', 'priya', 'mia', 'omar'], date: d(4), category: 'food', month: m, created_at: now() },
           { id: 3, squad_id: 1, name: 'Cabin rental', amount: 240, paid_by: 'mia', split_between: ['alex', 'priya', 'mia', 'omar'], date: d(4), category: 'other', month: m, created_at: now() },
           { id: 4, squad_id: 2, name: 'Internet', amount: 40, paid_by: 'alex', split_between: ['alex', 'priya'], date: d(2), category: 'other', month: m, created_at: now() },
-          { id: 5, squad_id: 2, name: 'Groceries', amount: 72, paid_by: 'priya', split_between: ['alex', 'priya'], date: d(6), category: 'market', month: m, created_at: now() }],
+          { id: 5, squad_id: 2, name: 'Groceries', amount: 72, paid_by: 'priya', split_between: ['alex', 'priya'], date: d(6), category: 'market', month: m, created_at: now() },
+          { id: 6, squad_id: 3, name: 'Hostel rice + dal', amount: 90, paid_by: 'priya', split_between: ['priya', 'mia', 'omar'], date: d(2), category: 'groceries', month: m, created_at: now() },
+          { id: 7, squad_id: 4, name: 'Groceries & masala', amount: 600, paid_by: 'alex', split_between: ['alex', 'priya', 'mia', 'omar', 'sam', 'lina'], date: d(5), category: 'groceries', month: m, created_at: now(), split_mode: 'equal', created_by: 'alex@demo.test' },
+          { id: 8, squad_id: 4, name: 'Fresh vegetables', amount: 300, paid_by: 'mia', split_between: ['alex', 'priya', 'mia', 'omar'], date: d(4), category: 'vegetables', month: m, created_at: now(), split_mode: 'weights', split_weights: { alex: 10, priya: 10, mia: 5, omar: 5 }, created_by: 'mia' },
+          { id: 9, squad_id: 4, name: 'Cook salary', amount: 3000, paid_by: 'priya', split_between: ['alex', 'priya', 'mia', 'omar', 'sam', 'lina'], date: d(1), category: 'cook', month: m, created_at: now(), is_fixed: true, split_mode: 'equal', created_by: 'priya@demo.test' }],
         prev_balances: [{ id: 1, squad_id: 1, from_member: 'omar', to_member: 'alex', amount: 35, month: pm, created_at: now() }], settlements: []
       }
     };
@@ -130,6 +142,17 @@
   }
   function cmp(a, b) { var x = Number(a), y = Number(b); return (isFinite(x) && isFinite(y) && a !== '' && b !== '') ? x - y : (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0); }
 
+  /* v14.6 PRIVACY: a squad (and its people / entries / months / bills) is visible only to people who are in it — same rule as the database policies */
+  function myPid() { var p = (DB.members_config || []).find(function (x) { return eqs(x.email, me); }); return p ? p.id : null; }
+  function mySquads() { var pid = myPid(); return (DB.squad_members || []).filter(function (r) { return pid && String(r.member_id) === String(pid); }).map(function (r) { return r.squad_id; }); }
+  function visFor(t) {
+    var sq = mySquads(), pid = myPid();
+    if (t === 'squads') return function (r) { return sq.indexOf(r.id) >= 0; };
+    if (['squad_members', 'expenses', 'prev_balances', 'settlements', 'squad_months', 'squad_bills'].indexOf(t) >= 0) return function (r) { return sq.indexOf(r.squad_id) >= 0; };
+    if (t === 'members_config') { var ids = {}; (DB.squad_members || []).forEach(function (r) { if (sq.indexOf(r.squad_id) >= 0) ids[r.member_id] = 1; }); return function (r) { return String(r.id) === String(pid) || ids[r.id] || eqs(r.created_by, me); }; }
+    return function () { return true; };
+  }
+  function isClosedM(sid, mo) { return (DB.squad_months || []).some(function (r) { return String(r.squad_id) === String(sid) && r.month === mo; }); }
   function builder(table) {
     var q = { op: 'select', f: [], payload: null, single: false, ord: null, cols: '*' };
     function match(r) {
@@ -153,7 +176,7 @@
     function run() {
       var rows = DB[table] = DB[table] || [], res, rec;
       if (q.op === 'select') {
-        var out = rows.filter(match).map(function (r) { return Object.assign({}, r); });
+        var vis = visFor(table), out = rows.filter(match).filter(vis).map(function (r) { return Object.assign({}, r); });
         if (q.ord) out.sort(function (a, b) { return cmp(a[q.ord.c], b[q.ord.c]) * (q.ord.asc ? 1 : -1); });
         if (q.rng) out = out.slice(q.rng[0], q.rng[1] + 1); if (q.lim) out = out.slice(0, q.lim);
         note('select', { op: 'select', table: table, filters: fdesc(), rows: out.length, read: true });
@@ -161,6 +184,8 @@
       }
       if (q.op === 'insert') {
         var arr = Array.isArray(q.payload) ? q.payload : [q.payload];
+        if ((table === 'expenses' || table === 'settlements') && arr.some(function (p) { return p.squad_id != null && p.month && isClosedM(p.squad_id, p.month); })) return { data: null, error: { message: 'month_closed', code: 'P0001' } };
+        arr.forEach(function (p) { if (table === 'expenses' && !p.created_by) p.created_by = me; });
         var made = arr.map(function (p) { var r = Object.assign({ id: ++S.seq, created_at: now() }, p); rows.push(r); emit('INSERT', table, r); afterInsert(table, r); return r; });
         note('insert', { op: 'insert', table: table, payload: q.payload, rows: made.length });
         return { data: q.single ? made[0] : made, error: null };
@@ -253,6 +278,33 @@
 
   /* ---------- RPC stand-ins (the real ones are Postgres functions) ---------- */
   var RESTORE_OK = ['bill_cards', 'bill_card_shares', 'bill_card_payments', 'bill_payees', 'bill_expenses', 'bill_owed', 'bill_settlements', 'bill_payee_entries', 'bill_plans', 'bill_plan_payments', 'bill_user_prefs', 'et_groups', 'et_trackers', 'et_entries', 'et_categories', 'et_kinds', 'bp_income', 'bp_items', 'bp_goals', 'members_config', 'expenses', 'settlements', 'prev_balances', 'squads', 'squad_members'];
+  /* v14.6 demo stand-ins for the squad month / bill functions (same names, arguments and error texts as the database) */
+  var r2 = function (x) { return Math.round(x * 100) / 100; }, amI = function (sid) { var q = DB.squads.find(function (x) { return String(x.id) === String(sid); }), m = DB.squad_members.find(function (x) { return String(x.squad_id) === String(sid) && String(x.member_id) === String(myPid()); }); return { q: q, m: m, owner: !!(q && m && (eqs(q.created_by, me) || m.role === 'owner' || m.role === 'admin')) }; };
+  function billOf(sid, kind, from, to) {
+    var es = DB.expenses.filter(function (e) { var d = String(e.date).slice(0, 10); return String(e.squad_id) === String(sid) && d >= from && d <= to; }), paid = {}, owed = {}, add = function (o, k, v) { o[k] = (o[k] || 0) + v; };
+    es.forEach(function (e) { add(paid, e.paid_by, +e.amount); var sp = e.split_between || [], w = e.split_mode === 'weights' && e.split_weights, ws = 0; if (w) sp.forEach(function (y) { ws += +w[y]; }); sp.forEach(function (m) { add(owed, m, w ? (ws ? e.amount * w[m] / ws : 0) : e.amount / sp.length); }); });
+    var ppl = DB.squad_members.filter(function (x) { return String(x.squad_id) === String(sid); }).sort(function (a, b) { return a.sort_order - b.sort_order; }).map(function (x) { var p = DB.members_config.find(function (y) { return y.id === x.member_id; }); return { mid: x.member_id, name: p ? p.name : x.member_id }; });
+    var nm = function (id) { var p = ppl.find(function (q) { return q.mid === id; }); return p ? p.name : id; }, cat = {}, day = {};
+    es.forEach(function (e) { var c = cat[e.category] || (cat[e.category] = { category: e.category, t: 0, n: 0 }); c.t += +e.amount; c.n++; var d = String(e.date).slice(0, 10); day[d] = (day[d] || 0) + +e.amount; });
+    return { kind: kind, from: from, to: to, total: r2(es.reduce(function (t, e) { return t + +e.amount; }, 0)), count: es.length,
+      people: ppl.map(function (p) { var a = paid[p.mid] || 0, b = owed[p.mid] || 0; return { id: p.mid, name: p.name, paid: r2(a), share: r2(b), prev: 0, settled: 0, net: r2(a - b) }; }),
+      by_category: Object.keys(cat).map(function (k) { return { category: k, total: r2(cat[k].t), count: cat[k].n }; }), by_day: Object.keys(day).sort().map(function (d) { return { date: d, total: r2(day[d]) }; }),
+      lines: es.slice().sort(function (a, b) { return String(a.date) < String(b.date) ? -1 : 1; }).map(function (e) { return { date: String(e.date).slice(0, 10), name: e.name, category: e.category, amount: +e.amount, fixed: !!e.is_fixed, paid_by: nm(e.paid_by), mode: e.split_mode || 'equal', split: (e.split_between || []).map(function (y) { return { name: nm(y), w: e.split_mode === 'weights' && e.split_weights ? +e.split_weights[y] : null }; }) }; }) };
+  }
+  var SQ14 = {
+    squad_summary: function (a, bad) { if (!amI(a.p_squad).m) return bad('forbidden'); return { data: billOf(a.p_squad, a.p_kind, a.p_from, a.p_to), error: null }; },
+    squad_save_bill: function (a, bad) { if (!amI(a.p_squad).m) return bad('forbidden'); var d = billOf(a.p_squad, a.p_kind, a.p_from, a.p_to), row = { id: ++S.seq, squad_id: a.p_squad, title: a.p_title, kind: a.p_kind, from_date: a.p_from, to_date: a.p_to, is_final: false, data: d, created_by: me, created_at: now() }; DB.squad_bills.push(row); return { data: row.id, error: null }; },
+    squad_delete_bill: function (a, bad) { var b = DB.squad_bills.find(function (x) { return x.id === a.p_id; }); if (!b) return bad('not_found'); if (!amI(b.squad_id).owner) return bad('owner_only'); DB.squad_bills = DB.squad_bills.filter(function (x) { return x !== b; }); return { data: null, error: null }; },
+    squad_close_month: function (a, bad) { var w = amI(a.p_squad); if (!w.owner) return bad('owner_only'); if (isClosedM(a.p_squad, a.p_month)) return bad('already_closed'); var y = +a.p_month.slice(0, 4), mo = +a.p_month.slice(5), last = new Date(y, mo, 0).getDate(), d = billOf(a.p_squad, 'month', a.p_month + '-01', a.p_month + '-' + String(last).padStart(2, '0')), id = ++S.seq;
+      DB.squad_months.push({ id: id, squad_id: a.p_squad, month: a.p_month, closed_by: me, closed_at: now() }); DB.squad_bills.push({ id: ++S.seq, squad_id: a.p_squad, title: 'Final bill · ' + a.p_month, kind: 'month', from_date: a.p_month + '-01', to_date: a.p_month + '-' + String(last).padStart(2, '0'), data: d, is_final: true, created_by: me, created_at: now() });
+      if (a.p_carry) { var nm = new Date(y, mo, 1), nx = nm.getFullYear() + '-' + String(nm.getMonth() + 1).padStart(2, '0'); d.people.filter(function (p) { return p.net < -0.004; }).forEach(function (p) { var c = d.people.filter(function (q) { return q.net > 0.004; })[0]; if (c) DB.prev_balances.push({ id: ++S.seq, squad_id: a.p_squad, from_member: p.id, to_member: c.id, amount: Math.min(-p.net, c.net), month: a.p_month, source: 'close', created_at: now() }); }); }
+      return { data: id, error: null }; },
+    squad_reopen_month: function (a, bad) { if (!amI(a.p_squad).owner) return bad('owner_only'); DB.squad_months = DB.squad_months.filter(function (r) { return !(String(r.squad_id) === String(a.p_squad) && r.month === a.p_month); }); return { data: null, error: null }; },
+    squad_set_retention: function (a, bad) { var w = amI(a.p_squad); if (!w.owner) return bad('owner_only'); w.q.retention_months = a.p_months; return { data: null, error: null }; },
+    squad_purge: function (a, bad) { if (!amI(a.p_squad).owner) return bad('owner_only'); var n = 0; DB.expenses = DB.expenses.filter(function (e) { var kill = String(e.squad_id) === String(a.p_squad) && e.month < a.p_before; if (kill) { if (!isClosedM(a.p_squad, e.month)) { n = -1; } } return !kill || n === -1; }); return { data: { expenses: n }, error: null }; },
+    squad_set_role: function (a, bad) { if (!amI(a.p_squad).owner) return bad('owner_only'); var m = DB.squad_members.find(function (x) { return String(x.squad_id) === String(a.p_squad) && x.member_id === a.p_member; }); if (m) m.role = a.p_role; return { data: null, error: null }; },
+    squad_delete: function (a, bad) { if (!amI(a.p_id).owner) return bad('owner_only'); ['squads', 'squad_members', 'expenses', 'prev_balances', 'settlements', 'squad_months', 'squad_bills'].forEach(function (t) { DB[t] = DB[t].filter(function (r) { return String(t === 'squads' ? r.id : r.squad_id) !== String(a.p_id); }); }); return { data: null, error: null }; }
+  };
   function rpc(fn, a) {
     a = a || {}; note('rpc', { op: 'rpc', table: fn + '()', payload: a, rpc: true });
     var ok = function (o) { return { data: Object.assign({ ok: true }, o), error: null }; }, bad = function (m) { return { data: null, error: { message: m } }; };
@@ -288,13 +340,13 @@
       return ok({ inserted: ins, skipped: sk, failed: 0 });
     }
     if (fn === 'squad_save') {
-      var ids = a.p_members || [], sid = a.p_id;
+      var ids = (a.p_members || []).slice(), sid = a.p_id; if (!sid && myPid() && ids.indexOf(myPid()) < 0) ids.unshift(myPid());
       if (!sid) { sid = ++S.seq; DB.squads.push({ id: sid, name: a.p_name, emoji: a.p_emoji || '👥', color: a.p_color || '#4d96ff', sort_order: DB.squads.length + 1, is_archived: false, created_by: me, created_at: now() }); }
       else { var sq = DB.squads.find(function (x) { return x.id === sid; }); if (sq) { sq.name = a.p_name; sq.emoji = a.p_emoji || sq.emoji; sq.color = a.p_color || sq.color; } }
       var drop = DB.squad_members.filter(function (r) { return r.squad_id === sid && ids.indexOf(r.member_id) < 0; });
       for (var k = 0; k < drop.length; k++) { var mid = drop[k].member_id, has = DB.expenses.some(function (e) { return e.squad_id === sid && (e.paid_by === mid || (e.split_between || []).indexOf(mid) >= 0); }); if (has) { var pn = DB.members_config.find(function (p) { return p.id === mid; }); return bad('member_has_data:' + (pn ? pn.name : mid)); } }
       DB.squad_members = DB.squad_members.filter(function (r) { return r.squad_id !== sid; });
-      ids.forEach(function (mid2, i) { DB.squad_members.push({ id: ++S.seq, squad_id: sid, member_id: mid2, sort_order: i + 1 }); });
+      ids.forEach(function (mid2, i) { DB.squad_members.push({ id: ++S.seq, squad_id: sid, member_id: mid2, role: (!a.p_id && mid2 === myPid()) ? 'owner' : 'member', sort_order: i + 1 }); });
       emit('UPDATE', 'squads', { id: sid }); return { data: sid, error: null };
     }
     if (fn === 'squad_add_person') {
@@ -303,6 +355,8 @@
       DB.members_config.push({ id: pid, name: a.p_name, emoji: a.p_emoji || '🙂', color: a.p_color || '#7bd88f', is_admin: false, email: a.p_email || '', sort_order: DB.members_config.length + 1 });
       return { data: pid, error: null };
     }
+    if (fn === 'sq_ensure_person') { var pid0 = myPid(); if (!pid0) { pid0 = (String(me).split('@')[0] || 'me').replace(/[^a-z0-9]/gi, '') + (++S.seq); DB.members_config.push({ id: pid0, name: nameOf(me) || me.split('@')[0], emoji: '😀', color: '#4d96ff', is_admin: false, email: me, sort_order: DB.members_config.length + 1, created_by: me }); } return { data: pid0, error: null }; }
+    if (fn.indexOf('squad_') === 0 && SQ14[fn]) return SQ14[fn](a, bad);
     if (fn === 'squad_set_archived') { var q2 = DB.squads.find(function (x) { return x.id === a.p_id; }); if (q2) q2.is_archived = !!a.p_archived; return { data: null, error: null }; }
     if (fn === 'gdrive_status') return { data: gdStatus(), error: null };
     if (fn === 'gdrive_set_schedule') {
