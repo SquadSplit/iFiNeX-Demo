@@ -8,9 +8,9 @@
   var realOpen = W.ifxUpdate.open, realQuiet = W.ifxUpdate.quiet;
   var NOW = Math.floor(Date.now() / 60000);
   var st = { installed: false, perm: false, listeners: [] };
-  var OLD = { name: '7.3.0', code: NOW - 4320 }, NEW = { name: '7.4.0', code: NOW - 20 };
+  var OLD = { name: '7.4.0', code: NOW - 4320 }, NEW = { name: '7.6.0', code: NOW - 20 };
   var edition = /app-standalone/.test(W.location.pathname) ? 'standalone' : 'server';
-  var NOTES = 'iFiNeX v14.4 (app 7.4.0)\n• Update fix: "Download & install (direct, inside the app)" works again, then "Install now".\n• Open-source edition, neutral build workflow.\n• Same signing key: installs over the old app, your data stays.';
+  var NOTES = 'iFiNeX v14.6 (app 7.6.0)\n• Squad Split: private squads, month bills, weights/absent days, breakdowns.\n• Standalone: optional Drive backup schedule, optional budget auto-fill.\n• Same signing key: installs over the old app, your data stays.';
 
   function el(t, css, txt) { var n = D.createElement(t); if (css) n.style.cssText = css; if (txt != null) n.textContent = txt; return n; }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
