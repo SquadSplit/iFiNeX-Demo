@@ -1707,7 +1707,7 @@ function urlBase64ToUint8Array(base64String){
 }
 async function registerServiceWorker(){
   if(!('serviceWorker' in navigator)) return null;
-  try{ return await navigator.serviceWorker.register('./sw.js'); }
+  try{ return null; /* demo: no service worker */ }
   catch(e){ console.error('SW registration failed:', e); return null; }
 }
 // v7.4 — Capacitor detection + native local-notification bridge. The web

@@ -302,6 +302,34 @@
     squad_reopen_month: function (a, bad) { if (!amI(a.p_squad).owner) return bad('owner_only'); DB.squad_months = DB.squad_months.filter(function (r) { return !(String(r.squad_id) === String(a.p_squad) && r.month === a.p_month); }); return { data: null, error: null }; },
     squad_set_retention: function (a, bad) { var w = amI(a.p_squad); if (!w.owner) return bad('owner_only'); w.q.retention_months = a.p_months; return { data: null, error: null }; },
     squad_purge: function (a, bad) { if (!amI(a.p_squad).owner) return bad('owner_only'); var n = 0; DB.expenses = DB.expenses.filter(function (e) { var kill = String(e.squad_id) === String(a.p_squad) && e.month < a.p_before; if (kill) { if (!isClosedM(a.p_squad, e.month)) { n = -1; } } return !kill || n === -1; }); return { data: { expenses: n }, error: null }; },
+    squad_person_set_email: function (a, bad) {
+      if (!amI(a.p_squad).owner) return bad('owner_only'); var em = String(a.p_email || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return bad('bad_email'); if (eqs(em, me)) return bad('own_email');
+      var p = DB.members_config.find(function (x) { return x.id === a.p_member; }); if (!p || !DB.squad_members.some(function (r) { return String(r.squad_id) === String(a.p_squad) && r.member_id === a.p_member; })) return bad('member_not_in_squad');
+      if (p.email && !eqs(p.email, em)) return bad('email_locked'); if (DB.members_config.some(function (x) { return x.id !== p.id && eqs(x.email, em); })) return bad('email_in_use');
+      p.email = em; return { data: { member_id: p.id, email: em, name: p.name }, error: null };
+    },
+    squad_invite_info: function (a, bad) { var u = DB.app_users.find(function (x) { return eqs(x.email, me); }); return { data: { enabled: true, guest: !!(u && u.group_type === 'squad_guest'), guests_can_invite: false, expiry_days: 7 }, error: null }; },
+    squad_invite_create: function (a, bad) {
+      if (!amI(a.p_squad).owner) return bad('owner_only'); var em = String(a.p_email || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return bad('bad_email'); if (eqs(em, me)) return bad('own_email');
+      var role = a.p_role === 'viewer' ? 'viewer' : 'member', p = DB.members_config.find(function (x) { return eqs(x.email, em); });
+      if (!p) { p = { id: 'm' + (++S.seq), name: (a.p_name || em.split('@')[0]), emoji: '😎', color: '#4d96ff', is_admin: false, email: em, sort_order: DB.members_config.length + 1 }; DB.members_config.push(p); }
+      if (!DB.squad_members.some(function (r) { return String(r.squad_id) === String(a.p_squad) && r.member_id === p.id; })) DB.squad_members.push({ id: ++S.seq, squad_id: a.p_squad, member_id: p.id, role: role, sort_order: 99 });
+      DB.squad_invites = DB.squad_invites || []; var tok = ''; for (var i = 0; i < 64; i++) tok += '0123456789abcdef'[Math.floor(Math.random() * 16)];
+      var iv = DB.squad_invites.find(function (x) { return String(x.squad_id) === String(a.p_squad) && eqs(x.email, em) && !x.accepted_at && !x.revoked_at; }), exp = new Date(Date.now() + 7 * 864e5).toISOString();
+      if (!iv) { iv = { id: 'inv' + (++S.seq), squad_id: a.p_squad, email: em, name: a.p_name || p.name, role: role, member_id: p.id, created_at: now(), invited_by: me }; DB.squad_invites.push(iv); }
+      iv.token = tok; iv.expires_at = exp; iv.role = role;
+      return { data: { invite_id: iv.id, token: tok, expires_at: exp, member_id: p.id, email: em, name: iv.name, role: role }, error: null };
+    },
+    squad_invite_list: function (a, bad) {
+      if (!amI(a.p_squad).owner) return bad('owner_only');
+      return { data: (DB.squad_invites || []).filter(function (x) { return String(x.squad_id) === String(a.p_squad); }).map(function (x) { return { id: x.id, email: x.email, name: x.name, role: x.role, member_id: x.member_id, created_at: x.created_at, expires_at: x.expires_at, accepted_at: x.accepted_at || null, invited_by: x.invited_by, status: x.accepted_at ? 'accepted' : x.revoked_at ? 'revoked' : (new Date(x.expires_at) <= new Date() ? 'expired' : 'pending') }; }).reverse(), error: null };
+    },
+    squad_invite_renew: function (a, bad) { var x = (DB.squad_invites || []).find(function (v) { return v.id === a.p_invite; }); if (!x) return bad('invite_not_found'); if (!amI(x.squad_id).owner) return bad('owner_only'); if (x.accepted_at) return bad('already_accepted'); if (x.revoked_at) return bad('invite_revoked'); var t = ''; for (var i = 0; i < 64; i++) t += '0123456789abcdef'[Math.floor(Math.random() * 16)]; x.token = t; x.expires_at = new Date(Date.now() + 7 * 864e5).toISOString(); return { data: { invite_id: x.id, token: t, expires_at: x.expires_at, email: x.email, name: x.name, role: x.role }, error: null }; },
+    squad_invite_revoke: function (a, bad) { var x = (DB.squad_invites || []).find(function (v) { return v.id === a.p_invite; }); if (!x) return bad('invite_not_found'); if (!amI(x.squad_id).owner) return bad('owner_only'); if (x.accepted_at) return bad('already_accepted'); x.revoked_at = now(); return { data: null, error: null }; },
+    squad_invite_peek: function (a) { var x = (DB.squad_invites || []).find(function (v) { return v.token === a.p_token; }); if (!x) return { data: { state: 'unknown' }, error: null }; if (x.revoked_at) return { data: { state: 'revoked' }, error: null }; if (x.accepted_at) return { data: { state: 'accepted', email: x.email }, error: null }; if (new Date(x.expires_at) <= new Date()) return { data: { state: 'expired' }, error: null }; var q = DB.squads.find(function (s) { return String(s.id) === String(x.squad_id); }); return { data: { state: 'pending', email: x.email, role: x.role, expires_at: x.expires_at, squad: q && q.name, inviter: nameOf(x.invited_by) }, error: null }; },
+    squad_invite_claim: function () { var n = 0, sq = []; (DB.squad_invites || []).forEach(function (x) { if (eqs(x.email, me) && !x.accepted_at && !x.revoked_at && new Date(x.expires_at) > new Date()) { x.accepted_at = now(); n++; sq.push(x.squad_id); } }); return { data: { claimed: n, squads: sq, guest: false, registered: true }, error: null }; },
     squad_invite_info: function (a, bad) { var u = DB.app_users.find(function (x) { return eqs(x.email, me); }); return { data: { enabled: true, guest: !!(u && u.group_type === 'squad_guest'), guests_can_invite: false, expiry_days: 7 }, error: null }; },
     squad_invite_create: function (a, bad) {
       if (!amI(a.p_squad).owner) return bad('owner_only'); var em = String(a.p_email || '').trim().toLowerCase();
