@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFiNeX demo file check</title>
+<style>:root{--bg:#0b0b14;--fg:#e8e8f4;--ok:#7bd88f;--bad:#ff6b6b}@media(prefers-color-scheme:light){:root{--bg:#fff;--fg:#14141f}}body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px 16px}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid #8884;text-align:left}.ok{color:var(--ok)}.bad{color:var(--bad);font-weight:700}code{background:#8883;padding:1px 5px;border-radius:4px}</style></head><body>
+<h1>Demo file check</h1><p>Tests every file the demo needs and shows its size. Anything marked <b class="bad">EMPTY / MISSING</b> must be uploaded again from <code>iFiNeX_v15.2_DEMO.zip</code> (upload the <b>whole</b> folder, never the empty-skeleton zip).</p>
+<table id="t"><tr><th>File</th><th>Size</th><th></th></tr></table><p id="sum"></p>
+<script>
+var F=[['app/bill-tracker.html',100000],['app/squad.html',100000],['app/vendor/supabase.js',10000],['app/ifinex-config.js',1000],['app/ifinex-config.json',20],['app/ifinex-session.js',500],['app/ifinex-start.js',500],['app/ifinex-update.js',500],['app/ifinex-demo-updater.js',500],['app/ifinex-ui.css',500],['dbdata.js',0],['scenarios.js',500],['play.html',5000],['index.html',1000]];
+var bad=0,left=F.length,t=document.getElementById('t');
+F.forEach(function(f){fetch(f[0]+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():Promise.reject(r.status)}).then(function(x){var n=x.length,ok=n>=f[1]&&n>0;if(!ok)bad++;row(f[0],n+' chars',ok)},function(e){bad++;row(f[0],'MISSING ('+e+')',false)}).then(function(){if(!--left)document.getElementById('sum').innerHTML=bad?'<b class="bad">'+bad+' problem file(s). Upload the demo zip contents again.</b>':'<b class="ok">All files present. If the demo is still blank, press Ctrl+F5 once.</b>'})});
+function row(n,s,ok){var r=t.insertRow();r.innerHTML='<td>'+n+'</td><td>'+s+'</td><td class="'+(ok?'ok':'bad')+'">'+(ok?'OK':'EMPTY / MISSING')+'</td>'}
+</script></body></html>

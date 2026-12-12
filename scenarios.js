@@ -143,6 +143,11 @@
       { u: 'alex', p: BT, go: "ifxDemoUpd.open()", title: '3 · Later', text: 'Third button: closes the window; the red “new” dot stays on the menu entry. After an update, opening this window again says you already have the newest version.' },
       { u: 'alex', p: BT, go: "ifxDemoUpd.openWeb()", title: 'On the website instead', text: 'In a browser the same menu entry compares ifinex-version.json and offers “Reload and update now” — no APK involved.' }
     ] },
+    { id: 'invite', icon: '📨', title: 'Invite a friend to a squad', blurb: 'Add an e-mail to a member, send a private link by WhatsApp / e-mail, view-only option.', steps: [
+      { u: 'alex', p: SQ, go: "openAdmin(); adminTab('members',document.querySelector('.admin-tab[data-t=members]'))", title: 'Admin → Members', text: 'Every member card has an Email box and a 📨 Invite button (not shown for the owner or for yourself). Type an e-mail for a member without one, then press 📨 Invite — it saves the e-mail and creates a private link.' },
+      { u: 'alex', p: SQ, go: "openAdmin(); adminTab('squads',document.querySelector('.admin-tab[data-t=squads]'))", title: 'Admin → Squads → invite several at once', text: 'Open a squad with ✏️ and use the “Invite by e-mail” card: one person per line, choose Member (add entries) or View only. Each gets a WhatsApp / E-mail / Copy button. Pending, joined and cancelled invites are listed below.' },
+      { u: 'priya', p: SQ, go: "", title: 'What the invited person sees', text: 'An invited person signs in with the invited e-mail and lands on the squad page with only that squad (and a banner saying they are a guest). View-only guests cannot add or edit anything.' }
+    ] },
     { id: 'theme', icon: '🎨', title: 'Themes & alerts', blurb: '13 themes, 12 design styles, alert switches.', steps: [
       { u: 'alex', p: BT, go: "openAppearance()", title: 'Theme & background', text: 'Pick a colour theme and a design style; your choice follows you to every module and every device.' },
       { u: 'alex', p: BT, go: "openAlerts()", title: 'Alerts & notifications', text: 'Choose which reminders you want (card due dates, plans) and whether to enable push on this device. Push needs a real service worker + keys — in the demo only the switches work.' }

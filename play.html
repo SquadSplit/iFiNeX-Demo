@@ -48,10 +48,18 @@ label.chk{color:var(--mut);font-size:12px}.hint{color:var(--mut);font-size:12px}
   function layout(){box.className=cur.dev;seg('dev',cur.dev);seg('mod',cur.page);seg('usr',cur.user);$('ttl').textContent=cur.dev==='web'?'🖥️ Website demo':'📱 Mobile app demo'}
   function load(cb){
     box.innerHTML='';fr=document.createElement('iframe');fr.name='ifx-demo:'+USERS[cur.user][0];fr.title='iFiNeX '+cur.dev+' demo';
-    fr.src='app/'+cur.page+(cur.page==='squad.html'?'?as='+encodeURIComponent(USERS[cur.user][0]):'');
+    fr.src='app/'+cur.page+'?v=15.2'+(cur.page==='squad.html'?'&as='+encodeURIComponent(USERS[cur.user][0]):'');
     if(cur.dev==='mobile'){var p=document.createElement('div');p.className='phone';p.appendChild(fr);box.appendChild(p)}else box.appendChild(fr);
-    layout();ready(cb);
+    layout();ready(cb);blankWatch(fr);
   }
+  /* v15.2: if the app frame stays empty (files missing / 0 bytes after an upload) say so instead of showing a mystery white box */
+  function blankWatch(f){setTimeout(function(){if(f!==fr)return;var empty=false;try{var d=f.contentDocument;empty=!d||!d.body||d.body.innerText.trim().length<5}catch(e){}
+    if(!empty)return;var n=document.getElementById('blankmsg');if(n)n.remove();n=document.createElement('div');n.id='blankmsg';
+    n.style.cssText='position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:99;max-width:520px;background:#2a1020;color:#ffd6d6;border:1px solid #ff6b6b;border-radius:14px;padding:16px 18px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #000a';
+    n.innerHTML='<b>The app inside this demo did not load (empty page).</b><br>Most likely the demo files on the server are missing or 0 bytes — e.g. the <i>empty skeleton</i> zip was uploaded over them. <a style="color:#9cf" href="diag.html">Run the 10-second file check →</a> &nbsp; <a style="color:#9cf" href="#" onclick="location.reload();return false">Reload</a>';
+    document.body.appendChild(n)},9000)}
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(/iFiNeX-Demo/i.test(r.scope))r.unregister()})});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}catch(e){}
+
   function ready(cb){var n=0,f=fr;(function w(){
     if(f!==fr)return;var ok=false;try{var d=f.contentDocument,a=d&&d.getElementById('screen-app');
       ok=cur.page==='squad.html'?(d&&d.readyState==='complete'&&d.body&&d.body.innerText.length>40):(a&&a.classList.contains('active')&&f.contentWindow.eval('typeof managing!=="undefined"&&!!managing&&typeof renderHome==="function"'));}catch(e){}
