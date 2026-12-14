@@ -1,0 +1,8 @@
+iFiNeX DEMO v15.4  (same folder layout as the v14.5 demo that worked for you)
+1. This folder IS the whole demo repo. Do not add anything else to it (no skeleton, no complete-project zip, NO .github folder).
+2. GitHub web upload takes max 100 files at once: upload in 3 commits -> (a) top-level files + img + shots, (b) the app folder, (c) the app-standalone folder (open each folder, Add file > Upload files, drag its contents).
+   Easier: GitHub Desktop or "git add . && git commit && git push".
+3. Make sure the file .nojekyll exists in the repo root (hidden file, it is in this zip; if missing create it: Add file > Create new file > .nojekyll).
+4. Settings > Pages > Source: Deploy from a branch > main > / (root).
+5. If the repo still has .github/workflows/deploy-demo.yml, or web/ or demo/ folders from before: delete them (or delete the repo and recreate it empty).
+6. Open https://squadsplit.github.io/iFiNeX-Demo/ with Ctrl+F5.
